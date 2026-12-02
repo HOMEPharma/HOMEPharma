@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMEPharma</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>HOMEPharma</h1>
+
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#">Daftar Obat</a>
+            <a href="#">Edukasi</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Selamat Datang di HOMEPharma!</h2>
+            <p>Kelola persediaan obat di rumah dengan mudah dan teratur.</p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Obat</h3>
+                <p id="totalObat">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Obat Mendekati ED</h3>
+                <p id="obatED">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Obat Kedaluwarsa</h3>
+                <p id="obatExpired">0</p>
+            </div>
+
+        </section>
+
+        <section class="obat-section">
+
+            <h2>Daftar Obat</h2>
+
+            <button onclick="tampilkanForm()">+ Tambah Obat</button>
+
+            <div id="formObat" style="display: none;">
+
+                <input type="text" id="namaObat" placeholder="Nama obat">
+
+                <input type="number" id="jumlahObat" placeholder="Jumlah stok">
+
+                <input type="date" id="tanggalED">
+
+                <button onclick="simpanObat()">Simpan</button>
+
+            </div>
+
+            <div id="daftarObat"></div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
