@@ -528,12 +528,3 @@ footer{background:linear-gradient(110deg,#7e2d50,#a84370)}
   <script src="script.js"></script>
 </body>
 </html>
-
-HOMEPharma - Paket revisi
-1. Upload index.html, style.css, dan script.js ke folder utama (root) repository GitHub.
-2. File HTML lama bernama HOMEPharma.html boleh diganti nama menjadi index.html agar GitHub Pages otomatis membuka halaman utama.
-3. Pastikan ketiga file berada di folder yang sama.
-4. Commit changes, lalu tunggu GitHub Pages selesai deploy.
-5. Data obat tersimpan di localStorage browser/perangkat yang digunakan. Gunakan tombol Unduh cadangan data untuk menyimpan salinan JSON.
-6. Saat memindahkan perangkat/browser, gunakan Pulihkan data dan pilih file cadangan.
-Catatan: data tidak tersinkron otomatis ke perangkat lain.
