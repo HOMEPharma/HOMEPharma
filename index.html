@@ -1,76 +1,115 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HOMEPharma</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#245b45">
+  <meta name="description" content="HOMEPharma membantu keluarga mengelola stok dan tanggal kedaluwarsa obat di rumah.">
+  <title>HOMEPharma — Kelola Obat di Rumah</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="site-header">
+    <a class="brand" href="#beranda" aria-label="HOMEPharma beranda">
+      <span class="brand-mark">✚</span>
+      <span>HOME<span>Pharma</span><small>Healthy home, better care</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a class="nav-link active" href="#beranda">Beranda</a>
+      <a class="nav-link" href="#stok">Stok Obat</a>
+      <a class="nav-link" href="#edukasi">Penyimpanan &amp; Pembuangan</a>
+    </nav>
+  </header>
 
-    <header>
-        <h1>HOMEPharma</h1>
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <span class="eyebrow">PENGELOLAAN OBAT KELUARGA</span>
+        <h1>Rawat keluarga dimulai dari <em>obat yang terkelola.</em></h1>
+        <p>Catat persediaan obat di rumah, pantau tanggal kedaluwarsa, dan pelajari cara menyimpan obat dengan tepat dalam satu tempat.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#stok">Kelola Stok Obat <span>→</span></a>
+          <a class="text-link" href="#edukasi">Pelajari panduannya</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✓</span> Praktis, rapi, dan mudah digunakan di rumah</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi perlengkapan kesehatan">
+        <div class="art-circle"></div>
+        <div class="art-card art-card-main">
+          <div class="medical-cross">✚</div>
+          <strong>HOMEPharma</strong>
+          <span>Home medicine care</span>
+        </div>
+        <div class="art-pill pill-one"></div><div class="art-pill pill-two"></div>
+        <div class="art-leaf">✦</div>
+        <div class="art-mini"><span>♥</span><div><b>Stay healthy</b><small>Every day</small></div></div>
+      </div>
+    </section>
 
-        <nav>
-            <a href="#">Dashboard</a>
-            <a href="#">Daftar Obat</a>
-            <a href="#">Edukasi</a>
-        </nav>
-    </header>
+    <section class="section dashboard-section" aria-labelledby="ringkasanTitle">
+      <div class="section-heading">
+        <div><span class="eyebrow">RINGKASAN</span><h2 id="ringkasanTitle">Pantau persediaanmu</h2></div>
+        <p>Ringkasan akan diperbarui otomatis berdasarkan data obat yang kamu simpan.</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon green">▤</span><div><p>Total jenis obat</p><strong id="totalObat">0</strong><small>Obat tercatat</small></div></article>
+        <article class="stat-card"><span class="stat-icon amber">◷</span><div><p>Mendekati kedaluwarsa</p><strong id="obatED">0</strong><small>Dalam 30 hari</small></div></article>
+        <article class="stat-card"><span class="stat-icon red">!</span><div><p>Sudah kedaluwarsa</p><strong id="obatExpired">0</strong><small>Perlu diperiksa</small></div></article>
+      </div>
+    </section>
 
-    <main>
+    <section class="section inventory-section" id="stok">
+      <div class="section-heading inventory-heading">
+        <div><span class="eyebrow">INVENTARIS RUMAH</span><h2>Daftar stok obat</h2><p class="section-desc">Catat dan perbarui obat yang tersedia di rumah.</p></div>
+        <button class="button primary" id="showFormBtn">＋ Tambah Obat</button>
+      </div>
 
-        <section class="welcome">
-            <h2>Selamat Datang di HOMEPharma!</h2>
-            <p>Kelola persediaan obat di rumah dengan mudah dan teratur.</p>
-        </section>
+      <form class="medicine-form hidden" id="medicineForm">
+        <div class="form-title"><div><h3 id="formTitle">Tambah obat baru</h3><p>Isi informasi obat di bawah ini.</p></div><button type="button" class="icon-button" id="closeFormBtn" aria-label="Tutup formulir">✕</button></div>
+        <input type="hidden" id="medicineId">
+        <div class="form-grid">
+          <label>Nama obat <input id="namaObat" type="text" placeholder="Contoh: Paracetamol" maxlength="70" required></label>
+          <label>Jumlah stok <input id="jumlahObat" type="number" min="0" step="1" placeholder="Contoh: 10" required></label>
+          <label>Satuan
+            <select id="satuanObat"><option>Tablet</option><option>Kapsul</option><option>Strip</option><option>Botol</option><option>Tube</option><option>Pack</option><option>PCS</option><option>Lainnya</option></select>
+          </label>
+          <label>Tanggal kedaluwarsa (ED) <input id="tanggalED" type="date" required></label>
+        </div>
+        <div class="form-actions"><button type="button" class="button secondary" id="cancelFormBtn">Batal</button><button class="button primary" type="submit">Simpan Obat</button></div>
+      </form>
 
-        <section class="dashboard">
+      <div class="list-toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchObat" type="search" placeholder="Cari nama obat..."></label>
+        <label class="filter-label">Tampilkan
+          <select id="filterStatus"><option value="semua">Semua obat</option><option value="aman">Masih aman</option><option value="dekat">Mendekati ED</option><option value="expired">Kedaluwarsa</option></select>
+        </label>
+      </div>
+      <div id="daftarObat" class="medicine-list"></div>
+      <div class="data-actions">
+        <span>Data tersimpan di browser/perangkat ini.</span>
+        <div><button class="small-link" id="exportBtn" type="button">Unduh cadangan data</button><label class="small-link import-label">Pulihkan data<input type="file" id="importFile" accept="application/json" hidden></label></div>
+      </div>
+      <p class="privacy-note">Catatan: data lokal tidak otomatis tersinkron ke perangkat lain. Unduh cadangan jika ingin memindahkan data.</p>
+    </section>
 
-            <div class="card">
-                <h3>Total Obat</h3>
-                <p id="totalObat">0</p>
-            </div>
+    <section class="section education-section" id="edukasi">
+      <div class="section-heading">
+        <div><span class="eyebrow">EDUKASI KESEHATAN</span><h2>Kenali cara mengelola obat</h2></div>
+        <p>Kebiasaan sederhana membantu menjaga kualitas obat dan keselamatan keluarga.</p>
+      </div>
+      <div class="education-grid">
+        <article class="education-card"><div class="edu-icon">⌂</div><span class="edu-tag">PENYIMPANAN</span><h3>Simpan sesuai petunjuk</h3><p>Perhatikan petunjuk pada kemasan. Simpan obat di tempat kering, terhindar dari panas dan sinar matahari langsung, kecuali label menyatakan lain.</p></article>
+        <article class="education-card"><div class="edu-icon">♧</div><span class="edu-tag">KEAMANAN</span><h3>Jauhkan dari anak-anak</h3><p>Simpan obat dalam kemasan aslinya, tertutup rapat, dan di tempat yang tidak dapat dijangkau anak-anak maupun hewan peliharaan.</p></article>
+        <article class="education-card"><div class="edu-icon">↻</div><span class="edu-tag">PEMERIKSAAN</span><h3>Periksa tanggal kedaluwarsa</h3><p>Periksa tanggal ED secara berkala. Jangan gunakan obat yang sudah kedaluwarsa atau berubah warna, bau, maupun bentuk.</p></article>
+        <article class="education-card"><div class="edu-icon">♻</div><span class="edu-tag">PEMBUANGAN</span><h3>Buang obat dengan benar</h3><p>Jangan membuang obat sembarangan atau ke toilet kecuali petunjuk resmi menyarankannya. Tanyakan apoteker atau fasilitas kesehatan tentang layanan pengembalian/pembuangan obat.</p></article>
+      </div>
+      <div class="education-callout"><span>ⓘ</span><p><strong>Ingat:</strong> HOMEPharma adalah alat pencatatan persediaan, bukan pengganti konsultasi tenaga kesehatan. Untuk aturan penggunaan dan pembuangan obat tertentu, ikuti label produk dan tanyakan apoteker.</p></div>
+    </section>
+  </main>
 
-            <div class="card">
-                <h3>Obat Mendekati ED</h3>
-                <p id="obatED">0</p>
-            </div>
-
-            <div class="card">
-                <h3>Obat Kedaluwarsa</h3>
-                <p id="obatExpired">0</p>
-            </div>
-
-        </section>
-
-        <section class="obat-section">
-
-            <h2>Daftar Obat</h2>
-
-            <button onclick="tampilkanForm()">+ Tambah Obat</button>
-
-            <div id="formObat" style="display: none;">
-
-                <input type="text" id="namaObat" placeholder="Nama obat">
-
-                <input type="number" id="jumlahObat" placeholder="Jumlah stok">
-
-                <input type="date" id="tanggalED">
-
-                <button onclick="simpanObat()">Simpan</button>
-
-            </div>
-
-            <div id="daftarObat"></div>
-
-        </section>
-
-    </main>
-
-    <script src="script.js"></script>
-
+  <footer><a class="brand footer-brand" href="#beranda"><span class="brand-mark">✚</span><span>HOME<span>Pharma</span><small>Healthy home, better care</small></span></a><p>Kelola obat rumah tangga dengan lebih teratur.</p><small>© 2026 HOMEPharma</small></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
 </body>
 </html>
