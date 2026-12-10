@@ -108,6 +108,19 @@ function editObat(id) {
   form.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+function ubahStok(id, perubahan) {
+  const item = obat.find(ob => ob.id === id);
+  if (!item) return;
+  if (perubahan < 0 && item.jumlah <= 0) {
+    tampilkanPesan("Stok sudah 0, tidak bisa dikurangi lagi.");
+    return;
+  }
+  item.jumlah = Math.max(0, Number(item.jumlah) + perubahan);
+  simpanData();
+  render();
+  tampilkanPesan(perubahan > 0 ? "Stok berhasil ditambah 1." : "Stok berhasil dikurangi 1.");
+}
+
 function hapusObat(id) {
   const item = obat.find(ob => ob.id === id);
   if (!item || !confirm(`Hapus ${item.nama} dari daftar obat?`)) return;
@@ -150,6 +163,8 @@ function render() {
         <span class="status ${status}">${label}</span>
       </div>
       <div class="item-actions">
+        <button type="button" data-action="minus" data-id="${escapeHTML(item.id)}" aria-label="Kurangi stok">− Stok</button>
+        <button type="button" data-action="plus" data-id="${escapeHTML(item.id)}" aria-label="Tambah stok">＋ Stok</button>
         <button type="button" data-action="edit" data-id="${escapeHTML(item.id)}">Edit</button>
         <button type="button" data-action="delete" data-id="${escapeHTML(item.id)}">Hapus</button>
       </div>
@@ -216,6 +231,8 @@ list.addEventListener("click", event => {
   if (!button) return;
   if (button.dataset.action === "edit") editObat(button.dataset.id);
   if (button.dataset.action === "delete") hapusObat(button.dataset.id);
+  if (button.dataset.action === "plus") ubahStok(button.dataset.id, 1);
+  if (button.dataset.action === "minus") ubahStok(button.dataset.id, -1);
 });
 
 const menuToggle = el("menuToggle");
@@ -525,6 +542,6 @@ footer{background:linear-gradient(110deg,#7e2d50,#a84370)}
 
   <footer><a class="brand footer-brand" href="#beranda"><span class="brand-mark">✚</span><span>HOME<span>Pharma</span><small>Healthy home, better care</small></span></a><p>Kelola obat rumah tangga dengan lebih teratur.</p><small>© 2026 HOMEPharma</small></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="scripts.js"></script>
 </body>
 </html>
