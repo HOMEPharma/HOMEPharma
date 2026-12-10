@@ -253,6 +253,6 @@ footer{background:linear-gradient(110deg,#7e2d50,#a84370)}
 
   <footer><a class="brand footer-brand" href="#beranda"><span class="brand-mark">✚</span><span>HOME<span>Pharma</span><small>Healthy home, better care</small></span></a><p>Kelola obat rumah tangga dengan lebih teratur.</p><small>© 2026 HOMEPharma</small></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="scripts.js"></script>
 </body>
 </html>
